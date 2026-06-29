@@ -2,6 +2,8 @@ import cv2
 import os
 import time
 import random
+import pyttsx3
+import threading  
 from yolo import YOLO
 from preprocessing import handDetector, resize, skinDetector
 from tensorflow import keras
@@ -12,6 +14,20 @@ import numpy as np
 import tensorflow as tf
 from select_final import selectFinal
 import shutil
+
+#tts_engine = pyttsx3.init()
+#tts_engine.setProperty('rate', 150)    # Speaking speed (default ~200)
+#tts_engine.setProperty('volume', 1.0)  # Volume 0.0 to 1.0
+ 
+def speak(text):
+    """Speak text in a background thread so video keeps running"""
+    def speak():
+        engine = pyttsx3.init()
+        engine.setProperty('rate', 150)
+        engine.setProperty('volume', 1.0)
+        engine.say(text)
+        engine.runAndWait()
+        engine.stop()
 
 
 # TENSORFLOW CODE
@@ -72,6 +88,7 @@ face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +
 color_blue = (255, 0, 0)
 color_green = (0, 255, 0)
 
+last_spoken = ""
 cap = cv2.VideoCapture(0)
 ret = cap.set(3, 864)
 ret = cap.set(4, 480)
@@ -319,5 +336,12 @@ for f in files:
 print(opcount)
 detected_sign = selectFinal.select_max(opcount)
 print("Output: ", detected_sign)
-
+if detected_sign:  # only speak if detected_sign is not empty
+    engine = pyttsx3.init()
+    engine.setProperty('rate', 150)
+    engine.setProperty('volume', 1.0)
+    engine.say(detected_sign)
+    engine.runAndWait()
+    engine.stop() 
+print("Speech done") 
 #-----------------------------------------------------------------------------#

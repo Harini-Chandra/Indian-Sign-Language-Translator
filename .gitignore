@@ -1,0 +1,7 @@
+App/__pycache__/
+App/frames/        
+App/frames_boxed/
+App/frames_segmented/
+App/videos/
+App/yolo_models/cross-hands.weights
+isl_env/
